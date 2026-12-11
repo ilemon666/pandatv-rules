@@ -1,0 +1,14 @@
+# PandaTV / PandaLive 分流规则集（Clash / Mihomo rule-provider）
+# 版本：v1.0.0（2026-12-11）
+#
+# 域名依据（只写核实过的）：
+# - 2026-12-11 请求记录实测：api.pandalive.co.kr:443（小流量 API）、
+#   cdn.pandalive.co.kr:443（大流量媒体，其中一条约 7.78MB 下载）
+# - 主站为 pandalive.co.kr（直播间地址形如 pandalive.co.kr/play/<主播ID>）
+# 用 DOMAIN-SUFFIX 覆盖整个 pandalive.co.kr；没有凭猜测加入任何其他域名。
+#
+# 用法（见 README.md）：在 Clash/Mihomo 配置里加一个 rule-provider 引用本文件，
+# 再加一条规则把 PandaTV provider 指到你的策略组（占位名 PandaTV，请改成你自己的组名），
+# 并把这条规则放在 FINAL 之前。
+payload:
+  - DOMAIN-SUFFIX,pandalive.co.kr

@@ -1,0 +1,22 @@
+# PandaTV / PandaLive 分流规则集（Loon 远程规则）
+# 也兼容 Surge / Quantumult X / Stash（以规则集方式引用）
+# 版本：v1.1.0（2026-12-11）
+#
+# 策略组占位名：PandaTV
+# —— 请把下面每行末尾的 PandaTV 改成你自己的策略组名，
+#    或在 Loon 里新建一个名为 PandaTV 的策略组（里面放你想走的节点，例如新加坡节点）。
+#    在 Loon 里添加为远程规则时，也可以直接在添加界面选策略组。
+#
+# 域名依据（只写核实过的）：
+# - 2026-12-11 请求记录实测：api.pandalive.co.kr:443（小流量 API）、
+#   cdn.pandalive.co.kr:443（大流量媒体，其中一条约 7.78MB 下载）
+# - 主站为 pandalive.co.kr（直播间地址形如 pandalive.co.kr/play/<主播ID>）
+# 用 DOMAIN-SUFFIX 覆盖整个 pandalive.co.kr，可覆盖 www / api / cdn
+# 及将来可能出现的同域子域名；没有凭猜测加入任何其他域名。
+# 若以后在请求记录里看到新的 PandaTV 必需域名，再追加一行即可。
+#
+# 引用后请把这条规则集放在 FINAL（默认规则）之前，否则请求仍会落到 FINAL。
+
+DOMAIN,api.pandalive.co.kr,PandaTV
+DOMAIN,cdn.pandalive.co.kr,PandaTV
+DOMAIN-SUFFIX,pandalive.co.kr,PandaTV

@@ -1,0 +1,17 @@
+#!name = PandaTV 分流
+#!desc = PandaTV / PandaLive（pandalive.co.kr）分流规则：主站、API 与媒体 CDN 走你选的策略组，不再落到 FINAL。
+#!author = ♠️HeiT
+#!homepage = https://github.com/ilemon666/pandatv-rules
+#!source = 6fad04db4cfd2cbcac354ca89e75c3e7b233c6be4c1e08c40ad26294765460d9
+#!system = iOS,iPadOS,tvOS,macOS
+#!loon_version = 3.5.1(983)
+#!date = 2026-12-11
+#!tag = PandaTV,分流,韩国直播
+
+[Rule]
+# Loon 插件里的规则只能用 DIRECT / REJECT 家族 / PROXY。
+# PROXY 表示安装时由你在 Loon 里选策略组（例如走新加坡节点的组）。
+# 先写明确的 api / cdn，再用 DOMAIN-SUFFIX 兜住整个 pandalive.co.kr。
+DOMAIN,api.pandalive.co.kr,PROXY
+DOMAIN,cdn.pandalive.co.kr,PROXY
+DOMAIN-SUFFIX,pandalive.co.kr,PROXY
